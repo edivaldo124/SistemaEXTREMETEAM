@@ -1,58 +1,71 @@
-# Skills Disponíveis
+# Skills e MCPs: quando usar cada um
 
-Aqui estão as skills configuradas e disponíveis no seu ambiente atual (carregadas via os plugins do assistente):
+Guia prático das skills e integrações (MCPs) do Claude Code usadas no SistemaEXTREMETEAM.
+Você não precisa decorar nomes: pedindo em linguagem normal, o Claude escolhe a skill certa.
+As tabelas servem para saber **o que existe** e **em que momento vale pedir**.
 
-## Desenvolvimento Web e Frontend
-- **modern-web-guidance**: Melhores práticas modernas de desenvolvimento web (HTML/CSS, JS no cliente).
-- **chrome-devtools**: Debugging e automação usando Chrome DevTools MCP.
-- **debug-optimize-lcp**: Diagnóstico e otimização de Largest Contentful Paint (LCP) e Core Web Vitals.
-- **memory-leak-debugging**: Diagnóstico de vazamentos de memória em aplicações JavaScript/Node.js.
-- **chrome-extensions**: Construção e publicação de extensões do Chrome (Manifest V3).
-- **a11y-debugging**: Debugging e auditoria de acessibilidade (a11y) baseados nas diretrizes do web.dev.
+## Skills deste repositório (`.claude/skills/`)
 
-## Desenvolvimento Mobile e Flutter/Dart
-- **flutter-* (Várias)**: Implementação de layouts responsivos, roteamento declarativo, internacionalização, serialização JSON, previews de widgets e boas práticas de arquitetura.
-- **dart-* (Várias)**: Criação de apps CLI, cobertura de testes, geração de mocks, resolução de conflitos de pacotes, análise estática e correção de erros em tempo de execução.
-- **android-cli**: Instalação e uso da ferramenta de linha de comando `android`.
-- **xcode-project-setup**: Modificação segura de projetos Xcode (.pbxproj).
+| Skill | Quando usar | Exemplo de pedido |
+|---|---|---|
+| `graphify` | Entender o código: onde fica algo, o que depende do quê. Já roda sozinha pelas regras do `CLAUDE.md`. | "onde é gerado o PIX da mensalidade?" · `/graphify` para recriar o grafo |
+| `apple-design` | Só em projeto novo ou landing sem identidade própria. **Aqui não**: a Extreme Team tem identidade própria no `DESIGN.md` (preto e dourado, componentes `.et-*`). | "landing estilo Apple para outro projeto" |
+| Strix (9 skills) | Pentest de verdade, com prova de exploração. Veja a seção abaixo. | "faz um pentest no staging" |
 
-## Dados e Google Cloud Platform (GCP)
-- **bigquery-* (Várias)**: Otimização de SQL, uso do BigFrames (pandas para BQ), Transfer Service, e ML embutido no BigQuery.
-- **gcp-data-pipelines**: Ponto de entrada principal para construir, gerenciar e orquestrar pipelines de dados no GCP.
-- **dbt-bigquery / dataform-bigquery**: Criação, modificação e otimização de pipelines dbt e Dataform.
-- **gcp-spark / gcp-dataflow**: Pipelines de processamento Apache Spark e Apache Beam.
-- **gcp-managed-airflow-***: Criação, migração e tuning de DAGs do Apache Airflow / Cloud Composer.
-- **google-cloud-storage-basics / gcs-security-assessment**: Gestão, auditoria e segurança de buckets GCS.
-- **bigtable-basics**: Provisionamento e queries no Bigtable.
+### Strix: 9 skills, 3 momentos
 
-## Firebase e Backend
-- **firebase-basics**: Setup fundamental e workflows com Firebase CLI.
-- **firebase-firestore**: Configuração, queries e regras de segurança para Firestore.
-- **firebase-auth-basics**: Configuração de autenticação.
-- **firebase-app-hosting-basics / firebase-hosting-basics**: Deploy de aplicações web e microsserviços.
-- **firebase-data-connect**: Backends PostgreSQL com Firebase.
-- **firebase-crashlytics / firebase-remote-config-basics**: Relatórios de erros e configuração remota.
+Todas vêm da mesma ferramenta (`usestrix/strix`, travadas em `skills-lock.json`). O Claude escolhe a certa:
 
-## GenAI e Machine Learning
-- **gemini-api-dev / gemini-interactions-api**: Desenvolvimento de aplicações com a API do Gemini.
-- **gemini-live-api-dev**: Aplicações de streaming bidirecional em tempo real (áudio/vídeo/texto).
-- **gemini-omni-flash-api**: Geração e edição de vídeo usando Gemini Omni Flash.
-- **ml-best-practices**: Práticas recomendadas para clustering, classificação, regressão e análise de dados.
+1. **Antes de um lançamento grande:** "faz um pentest completo" → `penetration-testing-with-strix`,
+   `web-app-penetration-testing`, `api-security-testing`, `owasp-top-10-testing`,
+   `find-security-vulnerabilities-in-code` ou `application-security-testing`, conforme o alvo.
+2. **Depois do relatório:** "corrige as vulnerabilidades do Strix" → `fix-security-vulnerabilities-with-strix`.
+3. **Uma vez só:** "coloca o Strix no CI do GitHub" → `ci-security-scanning-with-strix`.
+   `managed-pentesting-with-strix` é a mesma coisa pela nuvem paga (app.strix.ai).
 
-## Ciências e Bioinformática (Plugins de Ciência)
-- Bancos de dados Genômicos e Variantes: **gnomad-database**, **clinvar-database**, **dbsnp-database**, **alphagenome-***
-- Estruturas de Proteínas e Sequências: **pdb-database**, **alphafold-database-fetch-and-analyze**, **foldseek-structural-search**, **protein-sequence-similarity-search**
-- Expressão e Vias: **gtex-database**, **reactome-database**, **string-database**
-- Farmacologia e Ensaios Clínicos: **chembl-database**, **clinical-trials-database**, **openfda-database**, **opentargets-database**
-- Pesquisa de Literatura: **literature-search-* (arxiv, biorxiv, openalex, europepmc)**, **pubmed-database**
+Pré-requisito: Docker + chave de um LLM (`STRIX_LLM` e `LLM_API_KEY`) ou conta em app.strix.ai.
+Sem isso nenhuma delas roda. Relatórios de auditoria **não** vão para o repositório (ele é público).
 
-## Assistente e Automação (Antigravity)
-- **antigravity-guide**: Guia e referência para uso do próprio assistente (Antigravity CLI e extensões).
-- **agy-customizations**: Guia para criar skills, plugins e ferramentas MCP personalizadas.
-- **google-antigravity-sdk**: Desenvolvimento de agentes autônomos.
-- **workflow-skill-creator**: Transformar um fluxo de trabalho do usuário em uma nova skill reutilizável.
-- **migrate-workflows**: Migração de workflows legados para o formato atual.
+## Skills e comandos dos plugins (valem em todos os projetos)
 
----
-*Nota: Embora você tenha mencionado "Claude Code", as skills acima são as que estão atualmente carregadas neste ambiente de assistente (Antigravity/Gemini). Se você tinha arquivos de configuração de skills específicas do Claude Code em alguma pasta do seu sistema (ex: `.claude`), eles podem não ter sido localizados no caminho padrão.*
+| Momento | Use | Como pedir |
+|---|---|---|
+| Revisar a mudança antes do commit/PR | `code-review` | `/code-review` |
+| Deixar o código mais simples | `simplify` | `/simplify` |
+| Revisão rápida de segurança, sem atacar | `security-review`, `devsecops-flask-review` (Flask + PostgreSQL + Docker, encaixa neste projeto) | `/security-review` · "revisão DevSecOps das rotas de pagamento" |
+| Feature nova grande | `feature-dev` | "implementa o check-in por QR code" |
+| Commit e PR | `commit-commands` | `/commit` |
+| Telas e CSS | `frontend-design` + `DESIGN.md` | "redesenha a tela de alunos" |
+| Acessibilidade e textos de interface | `design:accessibility-review`, `design:ux-copy` | "audita a acessibilidade do login" |
+| Gráficos e dashboards | `dataviz`, `frontend-react-motion`, `react-3d-motion` (3D, cuidado com o peso) | "dashboard de inadimplência" |
+| Relatórios e documentos | `docx`, `pdf`, `xlsx`, `pptx`, `apresentacoes-pro` | "relatório de mensalidades em xlsx" |
+| Estudar | `aprender-linguagens`, `professor-de-provas` | "me ensina SQL" |
 
+Não se aplicam a este projeto: as skills `dart-*`/`flutter-*` (são do repositório `dart`),
+`prisma-composer` (AgroSolo, LojaL-rio, Sistema-academia) e as `data:*` de BigQuery/Snowflake.
+
+## MCPs (integrações)
+
+| MCP | Para que serve aqui | Exemplo |
+|---|---|---|
+| **Supabase** | Banco e auth do sistema: tabelas, migrations, logs, avisos de segurança/desempenho. | "lista as tabelas do Supabase" · "roda os advisors de segurança" |
+| **Render** | Deploy, logs e variáveis de ambiente (se o serviço estiver lá). | "mostra os erros do último deploy" |
+| **GitHub** (via `gh api`) | PRs, CI, issues. | "o CI do meu PR passou?" |
+| **Figma** | Design → código e código → design. | "implementa essa tela do Figma: <link>" |
+| **Canva** | Posts e artes da academia. | "arte de promoção de matrícula" |
+| **Gamma** | Apresentações. | "apresentação da Extreme Team para parceiros" |
+| **Gmail / Google Drive / Docs** | Ler e-mails e arquivos da conta. | "procura o e-mail do Mercado Pago sobre o webhook" |
+
+Com cuidado: no Supabase, `apply_migration` e `execute_sql` mexem direto no banco de produção.
+Peça para o Claude mostrar o SQL antes de aplicar.
+
+Os MCPs dos plugins `design` e `data` (Slack, Notion, Linear, Asana, Atlassian, Intercom,
+Amplitude, Hex, Definite, BigQuery) não conectam nas sessões na nuvem e não são usados por este
+projeto. Se você não usa essas ferramentas, desative esses plugins.
+
+## Observações
+
+- O hook do graphify em `.claude/settings.json` procura o `graphify` no `PATH` (e em
+  `~/.local/bin`). Se não estiver instalado, como nas sessões na nuvem, o hook é ignorado em vez
+  de dar erro.
+- O plugin `understand-anything` faz o mesmo papel do graphify. Mantenha só um deles.
